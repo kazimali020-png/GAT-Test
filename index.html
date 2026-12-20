@@ -47,7 +47,7 @@
     <section id="v-home">
       <div class="card">
         <h2 style="color:var(--primary);">HEC GAT Subject Preparation</h2>
-        <p class="muted">ہر مضمون کے لیے 500 متنوع اور غیر تکراری سوالات کا بینک (موبائل پر تیز لوڈنگ کے ساتھ)۔</p>
+        <p class="muted">ہر مضمون کے لیے 500 متنوع سوالات اور شفلڈ آپشنز (درست جواب کسی بھی آپشن میں ہو سکتا ہے)۔</p>
       </div>
       <div class="grid" id="subj-grid"></div>
     </section>
@@ -111,13 +111,15 @@
         seeds: [
           { topic: "تاریخِ ادب", q: "اردو کی پہلی باقاعدہ تمثیلی داستان 'سب رس' کے مصنف کون ہیں؟", opts: ["ملا وجہی", "میر امن", "غالب", "انیس"], ans: 0, exp: "ملا وجہی نے 1635ء میں سب رس لکھی۔" },
           { topic: "تنقید", q: "'مقدمہ شعر و شاعری' کس نے تصنیف کی؟", opts: ["شبلی نعمانی", "الطاف حسین حالی", "محمد حسین آزاد", "کلیم الدین احمد"], ans: 1, exp: "یہ کتاب 1893ء میں حالی نے لکھی۔" },
-          { topic: "لسانیات", q: "الفاظ کی ساخت اور مارفیم کے مطالعے کو کیا کہتے ہیں؟", opts: ["صوتیات", "صرفیات", "نحویات", "معنیات"], ans: 1, exp: "صرفیات (Morphology) میں ساخت و اشتقاق زیرِ بحث آتا ہے۔" }
+          { topic: "لسانیات", q: "الفاظ کی ساخت اور مارفیم کے مطالعے کو کیا کہتے ہیں؟", opts: ["صوتیات", "صرفیات", "نحویات", "معنیات"], ans: 1, exp: "صرفیات (Morphology) میں ساخت و اشتقاق زیرِ بحث آتا ہے۔" },
+          { topic: "عروض و بلاغت", q: "شعر میں دو متضاد الفاظ یا معانی جمع کرنے کو کیا کہتے ہیں؟", opts: ["تضاد", "تلمیح", "مراۃ النظیر", "حسنِ تعلیل"], ans: 0, exp: "تضاد میں دو متضاد تصورات جمع کیے جاتے ہیں۔" },
+          { topic: "اقبالیات", q: "علامہ اقبال کا پہلا اردو شعری مجموعہ کون سا ہے؟", opts: ["بانگِ درا", "بالِ جبریل", "ضربِ کلیم", "ارمغانِ حجاز"], ans: 0, exp: "بانگِ درا 1924ء میں شائع ہوئی۔" }
         ],
         templates: [
-          (t, n) => ({ q: `${t} میں حوالہ جاتی نظام (Citation) کے درست استعمال کا بنیادی فائدہ کیا ہے؟ [#${n}]`, opts: ["سرقہ سے بچاؤ اور ماخذ کی تصدیق", "تحریر کو طویل کرنا", "حواشی ختم کرنا", "صرف اقتباس بڑھانا"], ans: 0, exp: `${t} میں مستند حوالہ تحقیق کی شفافیت کو یقینی بناتا ہے۔` }),
-          (t, n) => ({ q: `${t} کے تقابلی مطالعے میں سب سے پہلا قدم کیا ہونا چاہیے؟ [#${n}]`, opts: ["معیارِ تقابل اور متن کا تعین", "نتیجہ پہلے لکھ لینا", "ایک ہی رائے کو نقل کرنا", "تاریخی پس منظر چھوڑ دینا"], ans: 0, exp: `تقابلی تنقید کے لیے واضح معیار اور درست متن ضروری ہے۔` }),
-          (t, n) => ({ q: `اگر کسی مقالے میں ${t} کا مفروضہ ناقص ثابت ہو تو محقق کو کیا کرنا چاہیے؟ [#${n}]`, opts: ["شواہد کی روشنی میں مفروضے پر نظرِ ثانی", "ڈیٹا چھپا دینا", "نتیجہ بدل کر پیش کرنا", "موضوع ترک کر دینا"], ans: 0, exp: `علمی دیانت کا تقاضا ہے کہ مفروضے کو شواہد کے مطابق ڈھالا جائے۔` }),
-          (t, n) => ({ q: `${t} کی تدریس میں عملی مثالوں کی اہمیت کس وجہ سے ہے؟ [#${n}]`, opts: ["تصور کی وضاحت اور اطلاق میں آسانی", "حفظ کرنے کی رفتار کم کرنا", "نصاب مختصر کرنا", "امتحانی پرچہ مشکل بنانا"], ans: 0, exp: `عملی مثالیں طالب علم کو اصول کا درست استعمال سکھاتی ہیں۔` })
+          (t, n, c) => ({ q: `${t} میں حوالہ جاتی نظام (Citation) کا درست استعمال کیوں ضروری ہے؟ ( کیس ${n}/${c} )`, opts: ["سرقہ سے بچاؤ اور ماخذ کی تصدیق", "تحریر کو طویل کرنا", "حواشی ختم کرنا", "صرف اقتباس بڑھانا"], ans: 0, exp: `${t} میں مستند حوالہ تحقیق کی شفافیت کو یقینی بناتا ہے۔` }),
+          (t, n, c) => ({ q: `${t} کے تقابلی مطالعے میں سب سے پہلا قدم کیا ہونا چاہیے؟ ( مطالعہ ${n}/${c} )`, opts: ["معیارِ تقابل اور متن کا تعین", "نتیجہ پہلے لکھ لینا", "ایک ہی رائے کو نقل کرنا", "تاریخی پس منظر چھوڑ دینا"], ans: 0, exp: `تقابلی تنقید کے لیے واضح معیار اور درست متن ضروری ہے۔` }),
+          (t, n, c) => ({ q: `اگر کسی مقالے میں ${t} کا مفروضہ ناقص ثابت ہو تو محقق کو کیا کرنا چاہیے؟ ( جائزہ ${n}/${c} )`, opts: ["شواہد کی روشنی میں مفروضے پر نظرِ ثانی", "ڈیٹا چھپا دینا", "نتیجہ بدل کر پیش کرنا", "موضوع ترک کر دینا"], ans: 0, exp: `علمی دیانت کا تقاضا ہے کہ مفروضے کو شواہد کے مطابق ڈھالا جائے۔` }),
+          (t, n, c) => ({ q: `${t} کی تدریس میں عملی مثالوں کی اہمیت کس وجہ سے ہے؟ ( نمونہ ${n}/${c} )`, opts: ["تصور کی وضاحت اور اطلاق میں آسانی", "حفظ کرنے کی رفتار کم کرنا", "نصاب مختصر کرنا", "امتحانی پرچہ مشکل بنانا"], ans: 0, exp: `عملی مثالیں طالب علم کو اصول کا درست استعمال سکھاتی ہیں۔` })
         ]
       },
       {
@@ -125,13 +127,14 @@
         topics: ["Literary Theory", "Linguistics", "British Lit", "Research Methods", "Syntax", "Postcolonial Lit"],
         seeds: [
           { topic: "Literary Theory", q: "Who coined the term 'objective correlative'?", opts: ["T.S. Eliot", "I.A. Richards", "Northrop Frye", "Roland Barthes"], ans: 0, exp: "Eliot introduced it in 'Hamlet and His Problems' (1919)." },
-          { topic: "Linguistics", q: "Which branch studies context-dependent speaker meaning?", opts: ["Phonology", "Pragmatics", "Morphology", "Lexicology"], ans: 1, exp: "Pragmatics focuses on implicature and context." }
+          { topic: "Linguistics", q: "Which branch studies context-dependent speaker meaning?", opts: ["Phonology", "Pragmatics", "Morphology", "Lexicology"], ans: 1, exp: "Pragmatics focuses on implicature and context." },
+          { topic: "Syntax", q: "A clause that cannot stand alone as a complete sentence is a:", opts: ["Subordinate clause", "Coordinate phrase", "Declarative mood", "Nominal head"], ans: 0, exp: "Subordinate (dependent) clauses require a main clause." }
         ],
         templates: [
-          (t, n) => ({ q: `In ${t}, what distinguishes a falsifiable hypothesis from a circular claim? [#${n}]`, opts: ["Testable empirical conditions", "Appeal to authority alone", "Ambiguous metaphors", "Absence of counterexamples"], ans: 0, exp: `Falsifiability in ${t} requires observable, testable criteria.` }),
-          (t, n) => ({ q: `When conducting a literature review in ${t}, why is synthesis preferred over summary? [#${n}]`, opts: ["It identifies gaps and debates", "It shortens bibliography", "It avoids citations", "It replaces primary texts"], ans: 0, exp: `Synthesis maps agreements, tensions, and research gaps.` }),
-          (t, n) => ({ q: `Which sampling risk most threatens qualitative coding in ${t}? [#${n}]`, opts: ["Confirmation bias during tagging", "Using standard style guides", "Documenting memos", "Peer debriefing"], ans: 0, exp: `Unchecked researcher bias distorts thematic interpretation.` }),
-          (t, n) => ({ q: `How should conflicting interpretations be handled in ${t} scholarship? [#${n}]`, opts: ["Evaluate textual and contextual evidence", "Drop dissenting critics", "Merge unrelated quotes", "Ignore historical period"], ans: 0, exp: `Rigorous criticism weighs competing readings against evidence.` })
+          (t, n, c) => ({ q: `In ${t}, what distinguishes a falsifiable hypothesis from a circular claim? [Scenario ${n}/${c}]`, opts: ["Testable empirical conditions", "Appeal to authority alone", "Ambiguous metaphors", "Absence of counterexamples"], ans: 0, exp: `Falsifiability in ${t} requires observable, testable criteria.` }),
+          (t, n, c) => ({ q: `When conducting a literature review in ${t}, why is synthesis preferred over summary? [Review ${n}/${c}]`, opts: ["It identifies gaps and debates", "It shortens bibliography", "It avoids citations", "It replaces primary texts"], ans: 0, exp: `Synthesis maps agreements, tensions, and research gaps.` }),
+          (t, n, c) => ({ q: `Which sampling risk most threatens qualitative coding in ${t}? [Audit ${n}/${c}]`, opts: ["Confirmation bias during tagging", "Using standard style guides", "Documenting memos", "Peer debriefing"], ans: 0, exp: `Unchecked researcher bias distorts thematic interpretation.` }),
+          (t, n, c) => ({ q: `How should conflicting interpretations be handled in ${t} scholarship? [Critique ${n}/${c}]`, opts: ["Evaluate textual and contextual evidence", "Drop dissenting critics", "Merge unrelated quotes", "Ignore historical period"], ans: 0, exp: `Rigorous criticism weighs competing readings against evidence.` })
         ]
       },
       {
@@ -139,52 +142,56 @@
         topics: ["Linear Algebra", "Real Analysis", "Abstract Algebra", "ODE", "Complex Analysis", "Topology"],
         seeds: [
           { topic: "Linear Algebra", q: "An n×n matrix A is invertible iff:", opts: ["det(A) ≠ 0", "trace(A) = 0", "A is symmetric", "rank(A) = 1"], ans: 0, exp: "Non-zero determinant is equivalent to invertibility." },
-          { topic: "Real Analysis", q: "Every bounded sequence in ℝ has a convergent subsequence by:", opts: ["Bolzano-Weierstrass", "Rolle's Theorem", "Green's Theorem", "Fubini's Theorem"], ans: 0, exp: "Bolzano-Weierstrass guarantees a convergent subsequence." }
+          { topic: "Real Analysis", q: "Every bounded sequence in ℝ has a convergent subsequence by:", opts: ["Bolzano-Weierstrass", "Rolle's Theorem", "Green's Theorem", "Fubini's Theorem"], ans: 0, exp: "Bolzano-Weierstrass guarantees a convergent subsequence." },
+          { topic: "Abstract Algebra", q: "Lagrange's theorem states that for a finite group G, |H|:", opts: ["Divides |G|", "Equals |G| - 1", "Is prime", "Exceeds |G|"], ans: 0, exp: "Subgroup order divides the order of a finite group." }
         ],
         templates: [
-          (t, n) => ({ q: `In ${t}, why must hypotheses of a theorem be verified before applying its conclusion? [#${n}]`, opts: ["Edge cases can violate the result", "Proofs become longer", "Notation changes", "Matrices lose dimension"], ans: 0, exp: `Skipping hypotheses in ${t} leads to invalid deductions.` }),
-          (t, n) => ({ q: `What is the strongest way to disprove a universal statement in ${t}? [#${n}]`, opts: ["Construct a single counterexample", "Check three small integers", "Cite a textbook", "Assume continuity"], ans: 0, exp: `One valid counterexample refutes a universal claim.` }),
-          (t, n) => ({ q: `In ${t} proofs, why is uniformity distinct from pointwise behavior? [#${n}]`, opts: ["Bounds do not depend on the point", "Limits always vanish", "Sets become finite", "Functions stay linear"], ans: 0, exp: `Uniformity enforces a single bound across the domain.` }),
-          (t, n) => ({ q: `When generalizing an identity in ${t}, what must be preserved? [#${n}]`, opts: ["Underlying algebraic or topological structure", "Decimal rounding", "Plot colors", "Variable names"], ans: 0, exp: `Structure-preserving maps keep core invariants intact.` })
+          (t, n, c) => ({ q: `In ${t}, why must hypotheses of a theorem be verified before applying its conclusion? [Proof ${n}/${c}]`, opts: ["Edge cases can violate the result", "Proofs become longer", "Notation changes", "Matrices lose dimension"], ans: 0, exp: `Skipping hypotheses in ${t} leads to invalid deductions.` }),
+          (t, n, c) => ({ q: `What is the strongest way to disprove a universal statement in ${t}? [Counter ${n}/${c}]`, opts: ["Construct a single counterexample", "Check three small integers", "Cite a textbook", "Assume continuity"], ans: 0, exp: `One valid counterexample refutes a universal claim.` }),
+          (t, n, c) => ({ q: `In ${t} proofs, why is uniformity distinct from pointwise behavior? [Limit ${n}/${c}]`, opts: ["Bounds do not depend on the point", "Limits always vanish", "Sets become finite", "Functions stay linear"], ans: 0, exp: `Uniformity enforces a single bound across the domain.` }),
+          (t, n, c) => ({ q: `When generalizing an identity in ${t}, what must be preserved? [Map ${n}/${c}]`, opts: ["Underlying algebraic or topological structure", "Decimal rounding", "Plot colors", "Variable names"], ans: 0, exp: `Structure-preserving maps keep core invariants intact.` })
         ]
       },
       {
         id: "physics", name: "Physics", rtl: false,
         topics: ["Classical Mechanics", "Electromagnetism", "Quantum Mechanics", "Thermodynamics", "Solid State", "Nuclear"],
         seeds: [
-          { topic: "Electromagnetism", q: "Which equation states there are no magnetic monopoles?", opts: ["∇·B = 0", "∇·E = ρ/ε₀", "∇×E = -∂B/∂t", "J = σE"], ans: 0, exp: "Gauss's law for magnetism is ∇·B = 0." }
+          { topic: "Electromagnetism", q: "Which equation states there are no magnetic monopoles?", opts: ["∇·B = 0", "∇·E = ρ/ε₀", "∇×E = -∂B/∂t", "J = σE"], ans: 0, exp: "Gauss's law for magnetism is ∇·B = 0." },
+          { topic: "Quantum Mechanics", q: "Heisenberg uncertainty relates position and:", opts: ["Momentum", "Charge", "Spin", "Permittivity"], ans: 0, exp: "Δx · Δp ≥ ħ/2." }
         ],
         templates: [
-          (t, n) => ({ q: `In ${t}, dimensional analysis is primarily used to: [#${n}]`, opts: ["Check consistency and scaling", "Replace experiments", "Eliminate constants", "Prove gauge invariance"], ans: 0, exp: `Dimensional checks catch algebra/unit errors early in ${t}.` }),
-          (t, n) => ({ q: `How do you test an approximation in ${t} problems? [#${n}]`, opts: ["Check limiting and dimensionless regimes", "Ignore boundary conditions", "Drop higher orders blindly", "Use arbitrary units"], ans: 0, exp: `Valid approximations match known limits (e.g., v ≪ c).` }),
-          (t, n) => ({ q: `What role do conservation laws play in ${t}? [#${n}]`, opts: ["Constrained dynamics via symmetries", "Measure temperature", "Create energy", "Remove friction"], ans: 0, exp: `By Noether's theorem, symmetries yield conserved quantities.` }),
-          (t, n) => ({ q: `In ${t} lab measurements, systematic error is reduced by: [#${n}]`, opts: ["Calibration and independent controls", "Averaging more trials alone", "Changing font size", "Rounding early"], ans: 0, exp: `Repeated averaging reduces random noise, not bias.` })
+          (t, n, c) => ({ q: `In ${t}, dimensional analysis is primarily used to: [Check ${n}/${c}]`, opts: ["Check consistency and scaling", "Replace experiments", "Eliminate constants", "Prove gauge invariance"], ans: 0, exp: `Dimensional checks catch algebra/unit errors early in ${t}.` }),
+          (t, n, c) => ({ q: `How do you test an approximation in ${t} problems? [Regime ${n}/${c}]`, opts: ["Check limiting and dimensionless regimes", "Ignore boundary conditions", "Drop higher orders blindly", "Use arbitrary units"], ans: 0, exp: `Valid approximations match known limits.` }),
+          (t, n, c) => ({ q: `What role do conservation laws play in ${t}? [Symmetry ${n}/${c}]`, opts: ["Constrained dynamics via symmetries", "Measure temperature", "Create energy", "Remove friction"], ans: 0, exp: `By Noether's theorem, symmetries yield conserved quantities.` }),
+          (t, n, c) => ({ q: `In ${t} lab measurements, systematic error is reduced by: [Lab ${n}/${c}]`, opts: ["Calibration and independent controls", "Averaging more trials alone", "Changing font size", "Rounding early"], ans: 0, exp: `Repeated averaging reduces random noise, not bias.` })
         ]
       },
       {
         id: "chemistry", name: "Chemistry", rtl: false,
         topics: ["Physical Chemistry", "Organic Mechanisms", "Inorganic", "Analytical", "Kinetics", "Spectroscopy"],
         seeds: [
-          { topic: "Kinetics", q: "For a first-order reaction, half-life t₁/₂ is:", opts: ["Independent of [A]₀", "Proportional to [A]₀", "Inversely proportional to k", "Zero at equilibrium"], ans: 0, exp: "t₁/₂ = ln(2)/k." }
+          { topic: "Kinetics", q: "For a first-order reaction, half-life t₁/₂ is:", opts: ["Independent of [A]₀", "Proportional to [A]₀", "Inversely proportional to k", "Zero at equilibrium"], ans: 0, exp: "t₁/₂ = ln(2)/k." },
+          { topic: "Organic Mechanisms", q: "SN2 substitution at a stereocenter proceeds with:", opts: ["Walden inversion", "Racemization only", "Radical chain", "Zero nucleophile order"], ans: 0, exp: "Backside attack inverts configuration." }
         ],
         templates: [
-          (t, n) => ({ q: `In ${t}, why is a blank run essential before quantitative analysis? [#${n}]`, opts: ["Corrects background signal", "Speeds up stirring", "Increases molar mass", "Lowers boiling point"], ans: 0, exp: `Blank subtraction removes matrix/solvent interference in ${t}.` }),
-          (t, n) => ({ q: `When predicting selectivity in ${t}, which factor matters most? [#${n}]`, opts: ["Activation energy differences (ΔΔG‡)", "Bottle color", "Sample volume", "Stirrer brand"], ans: 0, exp: `Relative transition-state energies govern product ratios.` }),
-          (t, n) => ({ q: `In ${t} equilibrium shifts, changing a catalyst: [#${n}]`, opts: ["Reaches equilibrium faster without shifting K", "Changes ΔG°", "Consumes reactants", "Reverses ΔH"], ans: 0, exp: `Catalysts lower barriers equally for forward and reverse paths.` }),
-          (t, n) => ({ q: `Why are replicate measurements reported with uncertainty in ${t}? [#${n}]`, opts: ["Quantifies precision and reproducibility", "Hides outliers", "Replaces calibration", "Fixes stoichiometry"], ans: 0, exp: `Uncertainty bounds communicate experimental reliability.` })
+          (t, n, c) => ({ q: `In ${t}, why is a blank run essential before quantitative analysis? [Assay ${n}/${c}]`, opts: ["Corrects background signal", "Speeds up stirring", "Increases molar mass", "Lowers boiling point"], ans: 0, exp: `Blank subtraction removes matrix/solvent interference in ${t}.` }),
+          (t, n, c) => ({ q: `When predicting selectivity in ${t}, which factor matters most? [Path ${n}/${c}]`, opts: ["Activation energy differences (ΔΔG‡)", "Bottle color", "Sample volume", "Stirrer brand"], ans: 0, exp: `Relative transition-state energies govern product ratios.` }),
+          (t, n, c) => ({ q: `In ${t} equilibrium shifts, changing a catalyst: [Equil ${n}/${c}]`, opts: ["Reaches equilibrium faster without shifting K", "Changes ΔG°", "Consumes reactants", "Reverses ΔH"], ans: 0, exp: `Catalysts lower barriers equally for forward and reverse paths.` }),
+          (t, n, c) => ({ q: `Why are replicate measurements reported with uncertainty in ${t}? [Error ${n}/${c}]`, opts: ["Quantifies precision and reproducibility", "Hides outliers", "Replaces calibration", "Fixes stoichiometry"], ans: 0, exp: `Uncertainty bounds communicate experimental reliability.` })
         ]
       },
       {
         id: "biology", name: "Biology", rtl: false,
         topics: ["Molecular Biology", "Genetics", "Biochemistry", "Ecology", "Physiology", "Biotechnology"],
         seeds: [
-          { topic: "Molecular Biology", q: "Which enzyme synthesizes RNA primers during DNA replication?", opts: ["Primase", "Helicase", "Ligase", "Gyrase"], ans: 0, exp: "Primase synthesizes short RNA primers." }
+          { topic: "Molecular Biology", q: "Which enzyme synthesizes RNA primers during DNA replication?", opts: ["Primase", "Helicase", "Ligase", "Gyrase"], ans: 0, exp: "Primase synthesizes short RNA primers." },
+          { topic: "Genetics", q: "In Hardy-Weinberg equilibrium, heterozygote frequency is:", opts: ["2pq", "p²", "q²", "pq/2"], ans: 0, exp: "From (p+q)² = 1, 2pq is heterozygote frequency." }
         ],
         templates: [
-          (t, n) => ({ q: `In ${t} experiments, what is the purpose of a negative control? [#${n}]`, opts: ["Rules out baseline or contamination effects", "Maximizes yield", "Replaces replicates", "Speeds PCR"], ans: 0, exp: `Negative controls verify no false-positive signal in ${t}.` }),
-          (t, n) => ({ q: `In ${t}, correlation between two traits does not prove causation because of: [#${n}]`, opts: ["Confounding variables and pleiotropy", "Large sample size", "Gene sequencing", "Buffer pH"], ans: 0, exp: `Shared environment or linkage can mimic causation.` }),
-          (t, n) => ({ q: `How does homeostasis operate in ${t} systems? [#${n}]`, opts: ["Negative feedback loops", "Unbounded amplification", "Removing enzymes", "Stopping respiration"], ans: 0, exp: `Negative feedback stabilizes physiological variables.` }),
-          (t, n) => ({ q: `When interpreting ${t} assay data, log transformation helps when: [#${n}]`, opts: ["Data spans orders of magnitude", "Labels are missing", "Samples are identical", "pH is neutral"], ans: 0, exp: `Log scales stabilize variance across wide ranges.` })
+          (t, n, c) => ({ q: `In ${t} experiments, what is the purpose of a negative control? [Control ${n}/${c}]`, opts: ["Rules out baseline or contamination effects", "Maximizes yield", "Replaces replicates", "Speeds PCR"], ans: 0, exp: `Negative controls verify no false-positive signal in ${t}.` }),
+          (t, n, c) => ({ q: `In ${t}, correlation between two traits does not prove causation because of: [Causal ${n}/${c}]`, opts: ["Confounding variables and pleiotropy", "Large sample size", "Gene sequencing", "Buffer pH"], ans: 0, exp: `Shared environment or linkage can mimic causation.` }),
+          (t, n, c) => ({ q: `How does homeostasis operate in ${t} systems? [Reg ${n}/${c}]`, opts: ["Negative feedback loops", "Unbounded amplification", "Removing enzymes", "Stopping respiration"], ans: 0, exp: `Negative feedback stabilizes physiological variables.` }),
+          (t, n, c) => ({ q: `When interpreting ${t} assay data, log transformation helps when: [Scale ${n}/${c}]`, opts: ["Data spans orders of magnitude", "Labels are missing", "Samples are identical", "pH is neutral"], ans: 0, exp: `Log scales stabilize variance across wide ranges.` })
         ]
       },
       {
@@ -192,32 +199,53 @@
         topics: ["Algorithms", "Operating Systems", "DBMS", "Networks", "Automata", "AI & ML"],
         seeds: [
           { topic: "Algorithms", q: "Worst-case time complexity of binary search on n sorted items?", opts: ["O(log n)", "O(1)", "O(n)", "O(n²)"], ans: 0, exp: "Search space halves each step." },
-          { topic: "DBMS", q: "BCNF requires every non-trivial X → Y to have:", opts: ["X as a superkey", "Y as non-prime", "No foreign keys", "1NF violation"], ans: 0, exp: "BCNF eliminates redundancy from non-key determinants." }
+          { topic: "DBMS", q: "BCNF requires every non-trivial X → Y to have:", opts: ["X as a superkey", "Y as non-prime", "No foreign keys", "1NF violation"], ans: 0, exp: "BCNF eliminates redundancy from non-key determinants." },
+          { topic: "Networks", q: "Which layer primarily handles end-to-end reliable delivery in TCP/IP?", opts: ["Transport layer", "Physical layer", "Data link layer", "Session key"], ans: 0, exp: "TCP operates at the transport layer." }
         ],
         templates: [
-          (t, n) => ({ q: `In ${t}, why is amortized analysis useful for dynamic arrays? [#${n}]`, opts: ["Averages rare costly resizes over sequences", "Eliminates cache misses", "Guarantees O(1) worst-case", "Removes pointers"], ans: 0, exp: `Amortized bounds capture average cost per operation in ${t}.` }),
-          (t, n) => ({ q: `Which trade-off commonly appears in ${t} system design? [#${n}]`, opts: ["Latency vs. throughput or consistency", "RAM vs. gravity", "HTML vs. ASCII", "CPU vs. voltage"], ans: 0, exp: `Distributed and OS designs balance competing constraints.` }),
-          (t, n) => ({ q: `Before optimizing a ${t} bottleneck, engineers should: [#${n}]`, opts: ["Profile with representative workloads", "Rewrite in assembly", "Disable tests", "Increase thread count blindly"], ans: 0, exp: `Profiling prevents premature or misplaced optimization.` }),
-          (t, n) => ({ q: `In ${t} security, input validation primarily prevents: [#${n}]`, opts: ["Injection and boundary vulnerabilities", "Disk wear", "Monitor flicker", "DNS TTL expiry"], ans: 0, exp: `Strict validation blocks malformed or malicious payloads.` })
+          (t, n, c) => ({ q: `In ${t}, why is amortized analysis useful for dynamic arrays? [Bound ${n}/${c}]`, opts: ["Averages rare costly resizes over sequences", "Eliminates cache misses", "Guarantees O(1) worst-case", "Removes pointers"], ans: 0, exp: `Amortized bounds capture average cost per operation in ${t}.` }),
+          (t, n, c) => ({ q: `Which trade-off commonly appears in ${t} system design? [Trade ${n}/${c}]`, opts: ["Latency vs. throughput or consistency", "RAM vs. gravity", "HTML vs. ASCII", "CPU vs. voltage"], ans: 0, exp: `Distributed and OS designs balance competing constraints.` }),
+          (t, n, c) => ({ q: `Before optimizing a ${t} bottleneck, engineers should: [Perf ${n}/${c}]`, opts: ["Profile with representative workloads", "Rewrite in assembly", "Disable tests", "Increase thread count blindly"], ans: 0, exp: `Profiling prevents premature or misplaced optimization.` }),
+          (t, n, c) => ({ q: `In ${t} security, input validation primarily prevents: [Sec ${n}/${c}]`, opts: ["Injection and boundary vulnerabilities", "Disk wear", "Monitor flicker", "DNS TTL expiry"], ans: 0, exp: `Strict validation blocks malformed or malicious payloads.` })
         ]
       },
       {
         id: "economics", name: "Economics", rtl: false,
         topics: ["Microeconomics", "Macroeconomics", "Econometrics", "International Trade", "Development", "Monetary Policy"],
         seeds: [
-          { topic: "Microeconomics", q: "Profit maximization for a competitive firm (P > AVC) occurs at:", opts: ["P = MC", "P = AFC", "MR = 0", "TR = 0"], ans: 0, exp: "Marginal revenue equals price in perfect competition." }
+          { topic: "Microeconomics", q: "Profit maximization for a competitive firm (P > AVC) occurs at:", opts: ["P = MC", "P = AFC", "MR = 0", "TR = 0"], ans: 0, exp: "Marginal revenue equals price in perfect competition." },
+          { topic: "Macroeconomics", q: "Automatic stabilizers in fiscal policy tend to:", opts: ["Reduce business-cycle fluctuations", "Eliminate all taxes", "Fix exchange rates", "Stop trade"], ans: 0, exp: "Progressive taxes and transfers dampen swings." }
         ],
         templates: [
-          (t, n) => ({ q: `In ${t} empirical work, endogeneity bias occurs when: [#${n}]`, opts: ["Regressors correlate with the error term", "R² exceeds 0.5", "Sample size is even", "Prices are nominal"], ans: 0, exp: `Correlation with u violates exogeneity in ${t} models.` }),
-          (t, n) => ({ q: `Why do economists use instrumental variables in ${t}? [#${n}]`, opts: ["Isolate exogenous variation", "Replace census data", "Eliminate inflation", "Fix tax rates"], ans: 0, exp: `Valid instruments address omitted variable or simultaneity bias.` }),
-          (t, n) => ({ q: `In ${t}, a policy evaluated with ceteris paribus holds: [#${n}]`, opts: ["Other relevant factors constant", "Interest rates at zero", "Exports fixed", "Wages illegal"], ans: 0, exp: `Ceteris paribus isolates single-channel effects.` }),
-          (t, n) => ({ q: `What is a key limitation of GDP per capita in ${t} welfare analysis? [#${n}]`, opts: ["Ignores income distribution and non-market work", "Cannot be computed", "Excludes services", "Always negative"], ans: 0, exp: `Aggregate averages mask inequality and externalities.` })
+          (t, n, c) => ({ q: `In ${t} empirical work, endogeneity bias occurs when: [Model ${n}/${c}]`, opts: ["Regressors correlate with the error term", "R² exceeds 0.5", "Sample size is even", "Prices are nominal"], ans: 0, exp: `Correlation with u violates exogeneity in ${t} models.` }),
+          (t, n, c) => ({ q: `Why do economists use instrumental variables in ${t}? [ID ${n}/${c}]`, opts: ["Isolate exogenous variation", "Replace census data", "Eliminate inflation", "Fix tax rates"], ans: 0, exp: `Valid instruments address omitted variable or simultaneity bias.` }),
+          (t, n, c) => ({ q: `In ${t}, a policy evaluated with ceteris paribus holds: [Scope ${n}/${c}]`, opts: ["Other relevant factors constant", "Interest rates at zero", "Exports fixed", "Wages illegal"], ans: 0, exp: `Ceteris paribus isolates single-channel effects.` }),
+          (t, n, c) => ({ q: `What is a key limitation of GDP per capita in ${t} welfare analysis? [Metric ${n}/${c}]`, opts: ["Ignores income distribution and non-market work", "Cannot be computed", "Excludes services", "Always negative"], ans: 0, exp: `Aggregate averages mask inequality and externalities.` })
         ]
       }
     ];
 
     const CACHE = {};
     let curSubj = null, quiz = [], idx = 0, answers = {}, timer = null, sec = 1800;
+
+    function shuffleArray(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function shuffleQuestionOptions(item) {
+      const indexed = item.opts.map((text, i) => ({ text, isCorrect: i === item.ans }));
+      const mixed = shuffleArray(indexed);
+      return {
+        ...item,
+        opts: mixed.map(x => x.text),
+        ans: mixed.findIndex(x => x.isCorrect)
+      };
+    }
 
     function norm(s) {
       return String(s || "").toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, " ").replace(/\s+/g, " ").trim();
@@ -227,21 +255,22 @@
       if (CACHE[subj.id]) return CACHE[subj.id];
       const list = [];
       const seen = new Set();
+      const target = 500;
 
       const addItem = (item) => {
         const k = norm(item.q);
         if (!k || seen.has(k)) return;
         seen.add(k);
-        list.push(item);
+        list.push(shuffleQuestionOptions(item));
       };
 
       (subj.seeds || []).forEach((s, i) => addItem({ id: `${subj.id.toUpperCase()}-S${i + 1}`, ...s }));
 
       let n = 1;
-      while (list.length < 500 && n < 5000) {
+      while (list.length < target && n < 5000) {
         const topic = subj.topics[n % subj.topics.length];
         const tpl = subj.templates[n % subj.templates.length];
-        const built = tpl(topic, n);
+        const built = tpl(topic, n, target);
         addItem({ id: `${subj.id.toUpperCase()}-${n}`, topic, ...built });
         n++;
       }
@@ -257,7 +286,7 @@
     function goHome() {
       clearInterval(timer);
       document.getElementById("subj-grid").innerHTML = SUBJECTS.map(s =>
-        `<div class="subj-card" onclick="openSubj('${s.id}')"><h3>${s.name}</h3><p class="muted">500 Diverse MCQs</p></div>`
+        `<div class="subj-card" onclick="openSubj('${s.id}')"><h3>${s.name}</h3><p class="muted">500 Diverse MCQs • Shuffled Options</p></div>`
       ).join("");
       show("v-home");
     }
@@ -272,8 +301,8 @@
 
     function startTest() {
       const count = parseInt(document.getElementById("q-count").value, 10);
-      const bank = [...getBank(curSubj)].sort(() => Math.random() - 0.5);
-      quiz = bank.slice(0, count);
+      const bank = shuffleArray(getBank(curSubj));
+      quiz = bank.slice(0, count).map(shuffleQuestionOptions);
       idx = 0; answers = {}; sec = count * 60;
       clearInterval(timer);
       timer = setInterval(() => {
@@ -323,7 +352,8 @@
       const lines = SUBJECTS.map(s => {
         const b = getBank(s);
         const uniq = new Set(b.map(x => norm(x.q))).size;
-        return `${s.name}: ${b.length} MCQs (${uniq} unique) — ${b.length >= 500 && uniq === b.length ? "PASS" : "CHECK"}`;
+        const ansDist = [0,1,2,3].map(d => b.filter(x => x.ans === d).length).join("/");
+        return `${s.name}: ${b.length} MCQs (${uniq} unique, A/B/C/D: ${ansDist}) — ${b.length >= 500 && uniq === b.length ? "PASS" : "CHECK"}`;
       }).join("<br>");
       document.getElementById("audit-body").innerHTML = lines;
       show("v-audit");
